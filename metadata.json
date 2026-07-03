@@ -1,0 +1,6 @@
+{
+  "name": "Ksai Search AI Agent",
+  "description": "An intelligent, high-speed search and chat AI assistant powered by Gemini.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
