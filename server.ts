@@ -85,9 +85,17 @@ async function generateContentStreamWithRetry(
   throw lastError || new Error("Failed to generate content with all available models and retries.");
 }
 
+process.on("unhandledRejection", (reason, promise) => {
+  console.error("Unhandled Rejection at:", promise, "reason:", reason);
+});
+
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught Exception thrown:", err);
+});
+
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Middleware for parsing JSON requests
   app.use(express.json());
@@ -160,7 +168,7 @@ async function startServer() {
   });
 
   // API Health Check
-  app.get("/api/health", (req, res) => {
+  app.get(["/api/health", "/healthz", "/_health"], (req, res) => {
     res.json({ status: "ok", time: new Date().toISOString() });
   });
 
